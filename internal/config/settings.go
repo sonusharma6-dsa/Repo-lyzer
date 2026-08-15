@@ -69,12 +69,13 @@ type AppSettings struct {
 func DefaultSettings() *AppSettings {
 	home, _ := os.UserHomeDir()
 	return &AppSettings{
-		ThemeName:           "Catppuccin Mocha",
-		DefaultExportFormat: ExportJSON,
-		ExportDirectory:     filepath.Join(home, "Downloads"),
-		GitHubToken:         "",
-		DefaultAnalysisType: "quick",
-		LogLevel:            "info",
+		ThemeName:              "Catppuccin Mocha",
+		DefaultExportFormat:    ExportJSON,
+		ExportDirectory:        filepath.Join(home, "Downloads"),
+		GitHubToken:            "",
+		DefaultAnalysisType:    "quick",
+		LogLevel:               "info",
+		DefaultMonitorInterval: 5 * time.Minute,
 	}
 }
 
