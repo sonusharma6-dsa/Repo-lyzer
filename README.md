@@ -124,3 +124,5 @@ The `docker-compose.yml` mounts a local `./data` directory to persist settings a
 
 ## License
 **MIT License © 2026 Agniva Mukherjee**
+
+<!-- Robustness verification checkout 14 -->
