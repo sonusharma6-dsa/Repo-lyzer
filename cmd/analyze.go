@@ -42,6 +42,16 @@ func validateRepoURL(repoArg string) (owner, repo string, err error) {
 		return "", "", fmt.Errorf("repository URL cannot contain spaces")
 	}
 
+	// Support full GitHub URLs by extracting owner and repo
+	if strings.Contains(repoArg, "github.com/") {
+		idx := strings.Index(repoArg, "github.com/")
+		repoArg = repoArg[idx+len("github.com/"):]
+	} else if strings.Contains(repoArg, "github.com:") {
+		idx := strings.Index(repoArg, "github.com:")
+		repoArg = repoArg[idx+len("github.com:"):]
+	}
+	repoArg = strings.TrimSuffix(repoArg, ".git")
+
 	parts := strings.Split(repoArg, "/")
 	if len(parts) != 2 {
 		return "", "", fmt.Errorf("repository must be in 'owner/repo' format (found %d parts separated by '/')", len(parts))
